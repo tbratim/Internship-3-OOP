@@ -4,6 +4,7 @@
     {
         static void Main(string[] args)
         {
+            Console.Clear();
             Console.WriteLine("UPRAVLJANJE AERODROMOM - Konzolna aplikacija");
             var mainMenuChoice = "";
             do
@@ -40,6 +41,9 @@
         }
         static void PassengerMenu()
         {
+            Console.Clear();
+            List<Passenger> passengers = new List<Passenger>();
+            //Passenger novi = new Passenger ("ante", "antic", new DateOnly(2006,10,10), "mail", "pass1", DateTime.Now);
             var passengerMenuChoice = "";
             do
             {
@@ -49,13 +53,15 @@
                 {
                     case "1":
                         Console.WriteLine("Registracija");
+                        PassengerService.RegisterPassenger(passengers);
                         break;
                     case "2":
                         Console.WriteLine("Prijava");
-                        //unos email-a i lozinke
+                        PassengerService.LogInPasssenger(passengers);
                         var loginMenuChoice = "";
                         do
                         {
+                            //clear
                             Console.WriteLine("1 - Prikaz svih letova\n2 - Odabir leta\n3 - Pretraživanje letova\n4 - Otkazivanje leta\n0 - Povratak na prethodni izbornik");
                             loginMenuChoice = Console.ReadLine().Trim();
                             switch (loginMenuChoice)
@@ -91,6 +97,7 @@
         }
         static void FlightsMenu()
         {
+            Console.Clear();
             var flightsMenuChoice = "";
             do
             {
@@ -123,6 +130,7 @@
         }
         static void PlanesMenu()
         {
+            Console.Clear();
             var planesMenuChoice = "";
             do
             {
@@ -152,6 +160,7 @@
         }
         static void CrewMenu()
         {
+            Console.Clear();
             var crewMenuChoice = "";
             do
             {
